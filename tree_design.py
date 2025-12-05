@@ -16,10 +16,32 @@ class Node(ABC):
         return PreOrderIterator(self)
 
 class DecisionNode(Node):    
-    pass
+    """Composite: Nó interno que possui filhos."""
+    
+    def __init__(self, feature_name):
+        self.feature_name = feature_name
+        self.children = [] # Lista de filhos
+
+    def add_child(self, node):
+        self.children.append(node)
+
+    def accept(self, visitor):
+        visitor.visit_decision_node(self)
+
+    def __str__(self):
+        return f"[Decision] Divide por: {self.feature_name}"
 
 class LeafNode(Node):
-    pass
+    """Leaf: Nó folha que possui um valor final."""
+    
+    def __init__(self, value):
+        self.value = value
+
+    def accept(self, visitor):
+        visitor.visit_leaf_node(self)
+
+    def __str__(self):
+        return f"[Leaf] Predição: {self.value}"
 
 # ITERATOR
 
@@ -45,3 +67,50 @@ class PreOrderIterator:
                 self.stack.append(child)
                 
         return current
+
+# STATE PATTERN
+
+class BuilderState(ABC):
+    """Interface para os Estados de Construção."""
+    
+    @abstractmethod
+    def handle(self, builder):
+        pass
+
+class SplittingState(BuilderState):
+    """Estado onde a árvore está crescendo/dividindo."""
+    def handle(self, builder):
+        print("ESTADO ATUAL: Splitting (Dividindo dados...)")
+        # simula a decisão de parar ou continuar
+        import random
+        if random.choice([True, False]): 
+            builder.transition_to(StoppingState())
+        else:
+            print("-> Continuando divisão...")
+
+class StoppingState(BuilderState):
+    """Estado de parada (criando folhas)."""
+    def handle(self, builder):
+        print("ESTADO ATUAL: Stopping (Critério de parada atingido)")
+        builder.transition_to(PruningState())
+
+class PruningState(BuilderState):
+    """Estado de poda (otimização)."""
+    def handle(self, builder):
+        print("ESTADO ATUAL: Pruning (Podando árvore...)")
+        # Fim do processo
+        print("-> Construção finalizada.")
+
+class TreeBuilder:
+    """Contexto do State Pattern."""
+    
+    def __init__(self):
+        self._state = SplittingState() # Estado inicial
+    
+    def transition_to(self, state):
+        print(f"--- Transição de Estado: {type(self._state).__name__} -> {type(state).__name__} ---")
+        self._state = state
+
+    def run_build_cycle(self):
+        """Simula o ciclo de construção delegando ao estado atual."""
+        self._state.handle(self)
