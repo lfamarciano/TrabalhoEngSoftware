@@ -1,15 +1,19 @@
-from tkinter import N
 from tree_design import (
     DecisionNode,
     LeafNode,
-    PrintStructureVisitor,
-    CountLeavesVisitor,
+    # PrintStructureVisitor,
+    # CountLeavesVisitor,
+    TreeBuilder,
+    SplittingState,
+    StoppingState,
+    PruningState,
 )
 
 if __name__ == "__main__":
-    root = DecisionNode("Feature 1")
-    root.add_child(LeafNode("Predição 1"))
-    root.add_child(DecisionNode("Feature 2"))
-    root.add_child(LeafNode("Predição 2"))
+    builder = TreeBuilder()
 
-    print(root)
+    builder.run_build_cycle() 
+    if not isinstance(builder.state, StoppingState):
+        builder.transition_to(StoppingState()) 
+    builder.run_build_cycle() 
+    builder.run_build_cycle()

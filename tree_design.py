@@ -81,6 +81,7 @@ class SplittingState(BuilderState):
     """Estado onde a árvore está crescendo/dividindo."""
     def handle(self, builder):
         print("ESTADO ATUAL: Splitting (Dividindo dados...)")
+        print("-> Mock: Calculando Ganho de Informação fictício...")
         # simula a decisão de parar ou continuar
         import random
         if random.choice([True, False]): 
@@ -92,12 +93,14 @@ class StoppingState(BuilderState):
     """Estado de parada (criando folhas)."""
     def handle(self, builder):
         print("ESTADO ATUAL: Stopping (Critério de parada atingido)")
+        print("-> Mock: Criando nó folha final.")
         builder.transition_to(PruningState())
 
 class PruningState(BuilderState):
     """Estado de poda (otimização)."""
     def handle(self, builder):
         print("ESTADO ATUAL: Pruning (Podando árvore...)")
+        print("-> Mock: Removendo ramos desnecessários.")
         # Fim do processo
         print("-> Construção finalizada.")
 
@@ -105,12 +108,12 @@ class TreeBuilder:
     """Contexto do State Pattern."""
     
     def __init__(self):
-        self._state = SplittingState() # Estado inicial
+        self.state = SplittingState() # Estado inicial
     
     def transition_to(self, state):
-        print(f"--- Transição de Estado: {type(self._state).__name__} -> {type(state).__name__} ---")
-        self._state = state
+        print(f"--- Transição de Estado: {type(self.state).__name__} -> {type(state).__name__} ---")
+        self.state = state
 
     def run_build_cycle(self):
         """Simula o ciclo de construção delegando ao estado atual."""
-        self._state.handle(self)
+        self.state.handle(self)
