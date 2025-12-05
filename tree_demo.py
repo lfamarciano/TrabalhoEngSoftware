@@ -10,17 +10,22 @@ from tree_design import (
 )
 
 if __name__ == "__main__":
-    builder = TreeBuilder()
 
-    builder.run_build_cycle() 
-    if not isinstance(builder.state, StoppingState):
-        builder.transition_to(StoppingState()) 
-    builder.run_build_cycle() 
+    print("=== DEMONSTRAÇÃO DO PATTERN STATE (TreeBuilder) ===")
+
+    # Instancia o Builder
+    builder = TreeBuilder()
+    
+    # Simula o ciclo de construção
+    builder.run_build_cycle()
+    if not isinstance(builder.state, StoppingState): # se o estado atual não é Stopping, transiciona para Stopping
+        builder.transition_to(StoppingState())
+    builder.run_build_cycle()
     builder.run_build_cycle()
 
-    print(50*'=')
-
-    root = DecisionNode("Está chovendo?")
+    print("\n=== CONSTRUÇÃO DA ESTRUTURA (COMPOSITE) ===")
+    # Cria a árvore manualmente
+    root = DecisionNode("É chovendo?")
     
     left_branch = DecisionNode("Tem guarda-chuva?")
     right_branch = LeafNode("Ficar em casa")
@@ -35,18 +40,19 @@ if __name__ == "__main__":
     left_branch.add_child(leaf_no)
     
     print("Árvore montada com sucesso usando Composite.")
-
+    print()
     print("\n=== DEMONSTRAÇÃO DO ITERATOR ===")
     print("Navegando pela árvore (Pre-Order):")
-    iterator = iter(root) 
+    iterator = iter(root) # Usa o __iter__ que chama PreOrderIterator
     
     for node in iterator:
         print(f" >> {node}")
 
-    print('=== VISITORS ===')
+    print("\n=== DEMONSTRAÇÃO DO VISITOR ===")
+    
     print("--- Visitor 1: Imprimir Estrutura ---")
     printer = PrintStructureVisitor()
-    # Recriando o iterador pois o anterior foi consumido
+    # Recria o iterador pois o anterior foi consumido
     for node in root: 
         node.accept(printer)
         

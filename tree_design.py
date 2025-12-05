@@ -1,7 +1,8 @@
+# IMPORTS
 from abc import ABC, abstractmethod
 
-# COMPOSITE
-
+# COMPOSITE PATTERN
+# Estrutura dos nós:
 class Node(ABC):
     """Componente abstrato do nó da árvore de decisão."""
     @abstractmethod
@@ -44,9 +45,9 @@ class LeafNode(Node):
         return f"[Leaf] Predição: {self.value}"
 
 # ITERATOR
-
+# Iterador utilizado no Composite Pattern para percorrer a árvore em Pre-Order.
 class PreOrderIterator:
-    """Iterador que percorre a árvore em Pre-Order (Raiz -> Filhos)."""
+    """Iterador que percorre a árvore em Pre-Order."""
     
     def __init__(self, root):
         self.stack = [root]
@@ -69,7 +70,7 @@ class PreOrderIterator:
         return current
 
 # STATE PATTERN
-
+# Os estados da construção da árvore são definidos pelo State Pattern.
 class BuilderState(ABC):
     """Interface para os Estados de Construção."""
     
@@ -119,7 +120,7 @@ class TreeBuilder:
         self.state.handle(self)
 
 # VISITOR PATTERN
-
+# Foram implementados dois visitors: um para percorrer a árvore e outro para contar as folhas.
 class NodeVisitor(ABC):
     """Interface do Visitor."""
     
