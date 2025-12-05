@@ -101,14 +101,14 @@ class PruningState(BuilderState):
     def handle(self, builder):
         print("ESTADO ATUAL: Pruning (Podando árvore...)")
         print("-> Mock: Removendo ramos desnecessários.")
-        # Fim do processo
+        # fim do processo
         print("-> Construção finalizada.")
 
 class TreeBuilder:
     """Contexto do State Pattern."""
     
     def __init__(self):
-        self.state = SplittingState() # Estado inicial
+        self.state = SplittingState() # estado inicial
     
     def transition_to(self, state):
         print(f"--- Transição de Estado: {type(self.state).__name__} -> {type(state).__name__} ---")
@@ -117,3 +117,41 @@ class TreeBuilder:
     def run_build_cycle(self):
         """Simula o ciclo de construção delegando ao estado atual."""
         self.state.handle(self)
+
+# VISITOR PATTERN
+
+class NodeVisitor(ABC):
+    """Interface do Visitor."""
+    
+    @abstractmethod
+    def visit_decision_node(self, node):
+        pass
+
+    @abstractmethod
+    def visit_leaf_node(self, node):
+        pass
+
+class PrintStructureVisitor(NodeVisitor):
+    """Apenas imprime a estrutura (Mock de visualização)."""
+    
+    def visit_decision_node(self, node):
+        print(f"VISITANDO NÓ DE DECISÃO: {node.feature_name}")
+        # a navegação é feita pelo iterador externo ou recursão manual se necessário
+        # neste mock apenas operamos no nó atual.
+
+    def visit_leaf_node(self, node):
+        print(f"VISITANDO NÓ FOLHA: Valor {node.value}")
+
+class CountLeavesVisitor(NodeVisitor):
+    """Conta quantas folhas existem na árvore."""
+    
+    def __init__(self):
+        self.count = 0
+
+    def visit_decision_node(self, node):
+        # nós de decisão não contam como folhas
+        pass
+
+    def visit_leaf_node(self, node):
+        self.count += 1
+        print(f"-> Contabilizando folha com valor {node.value}...")

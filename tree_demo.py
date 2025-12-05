@@ -1,8 +1,8 @@
 from tree_design import (
     DecisionNode,
     LeafNode,
-    # PrintStructureVisitor,
-    # CountLeavesVisitor,
+    PrintStructureVisitor,
+    CountLeavesVisitor,
     TreeBuilder,
     SplittingState,
     StoppingState,
@@ -42,3 +42,17 @@ if __name__ == "__main__":
     
     for node in iterator:
         print(f" >> {node}")
+
+    print('=== VISITORS ===')
+    print("--- Visitor 1: Imprimir Estrutura ---")
+    printer = PrintStructureVisitor()
+    # Recriando o iterador pois o anterior foi consumido
+    for node in root: 
+        node.accept(printer)
+        
+    print("\n--- Visitor 2: Contar Folhas ---")
+    counter = CountLeavesVisitor()
+    for node in root:
+        node.accept(counter)
+        
+    print(f"\nRESULTADO FINAL: A árvore possui {counter.count} folhas.")
